@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: healthcare-postgres
+    environment:
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: Healthcare_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: .
+    container_name: healthcare-api
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: "postgresql://postgres:admin@postgres:5432/Healthcare_db?schema=public"
+    depends_on:
+      - postgres
+
+volumes:
+  pgdata:
