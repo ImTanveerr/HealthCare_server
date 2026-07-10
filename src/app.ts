@@ -19,7 +19,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.get('/', (req: Request, res: Response) => {
     res.send({
-        message: "Server is running on dockerhub using github actions... ",
+        message: "Server is running on render using github actions... ",
         environment: config.node_env,
         uptime: process.uptime().toFixed(2) + " sec",
         timeStamp: new Date().toISOString()
