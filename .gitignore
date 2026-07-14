@@ -2,6 +2,7 @@ node_modules
 dist
 .env
 .env.test
-
+.claude
 /src/generated/prisma
+CLAUDE.local.md
 
