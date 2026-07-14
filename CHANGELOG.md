@@ -11,6 +11,10 @@ Entry format:
 
 
 ## 2026-07-14
+**What:** Fixed two TypeScript build errors that broke the Docker build on `main`: annotated `statusCode` as `: number` in `globalErrorHandler.ts` (it was inferred as the literal type `500`, rejecting the later `409` assignment), and typed the Cloudinary upload promise in `fileUploader.ts` as `Promise<UploadApiResponse>` (it was inferring `Promise<{}>`, so `uploadResult?.secure_url` in `user.service.ts` didn't typecheck).
+**Why:** `npm run build` (`tsc`) failed during the Docker image build after the auth-and-reg merge, blocking the Render deploy triggered by the push to `main`.
+
+## 2026-07-14
 **What:** Removed a stale explanatory comment (`// This variable will hold our server instance`) above the `server` declaration in `src/server.ts`.
 **Why:** Cosmetic cleanup requested by the user; the comment stated the obvious and added no value.
 
