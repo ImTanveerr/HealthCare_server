@@ -11,6 +11,10 @@ Entry format:
 
 
 ## 2026-07-14
+**What:** Removed a stale explanatory comment (`// This variable will hold our server instance`) above the `server` declaration in `src/server.ts`.
+**Why:** Cosmetic cleanup requested by the user; the comment stated the obvious and added no value.
+
+## 2026-07-14
 **What:** `globalErrorHandler.ts` now special-cases Prisma's `PrismaClientKnownRequestError` (`P2002` unique constraint violation) into a clean `409 Conflict` with a message like `"email already exists"`, and only includes the raw `error` object in the JSON response when `config.node_env === 'development'`.
 **Why:** Creating a patient with a duplicate email surfaced Prisma's raw internal error (container file paths, query snippet, client version) directly in the API response body. Beyond being an ugly duplicate-email UX, unconditionally forwarding raw driver errors is an information-disclosure concern in a healthcare app — internals shouldn't leak to API clients, especially outside local dev.
 
