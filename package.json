@@ -8,16 +8,23 @@
     "schema": "./prisma/schema"
   },
   "scripts": {
-  "dev": "ts-node-dev --respawn --transpile-only ./src/server.ts",
-  "build": "tsc",
-  "start": "node ./dist/server.js"
-},
+    "dev": "ts-node-dev --respawn --transpile-only ./src/server.ts",
+    "build": "tsc",
+    "start": "node ./dist/server.js"
+  },
   "dependencies": {
     "@prisma/client": "^6.16.3",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.2.0",
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.10.0",
     "cors": "^2.8.5",
     "dotenv": "^17.2.2",
     "express": "^5.1.0",
-    "http-status": "^2.1.0"
+    "http-status": "^2.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.2.0",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
